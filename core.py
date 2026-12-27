@@ -7,6 +7,7 @@ from telethon.errors import FloodWaitError as FloodWaitErrorAlt, SlowModeWaitErr
 from telethon.tl.types import MessageMediaWebPage
 from colorama import Fore, init
 from utils import should_forward_by_keywords, strip_signature, highlight_keywords, escape_html
+from source_channel import get_source_channel_footer
 from state_manager import get_last_read_message_id, update_last_read_message_id
 
 init(autoreset=True)
@@ -84,6 +85,7 @@ class Forwarder:
         self.resume_from_last = cfg.get("resume_from_last", False)
         self.highlight_keywords = cfg.get("highlight_keywords", cfg.get("bold_keywords", False))
         self.append_timestamp_footer = bool(cfg.get("append_timestamp_footer", False))
+        self.append_source_name = bool(cfg.get("append_source_name", False))
         self.id_min = cfg.get("id_min", None)
         self.id_max = cfg.get("id_max", None)
         self._dest_locks = {}
@@ -194,6 +196,9 @@ class Forwarder:
                         orig = orig.replace(tzinfo=timezone.utc)
                     dt_local = orig.astimezone()
                     footer = "\n\n" + f"{dt_local.strftime('%Y-%m-%d %H:%M')}"
+
+                if self.append_source_name:
+                    footer += await get_source_channel_footer(msg)
 
                 has_downloadable_media = bool(msg.media) and not isinstance(msg.media, MessageMediaWebPage)
                 if has_downloadable_media:
