@@ -15,6 +15,7 @@ A Python Telegram forwarder built with Telethon. It reads messages from one or m
 - Copy messages without the Telegram "Forwarded from" tag
 - Highlight matched keywords in copied text
 - Append the original message date and time as a footer
+- Append the source channel name as a footer in copy mode
 - Preserve common media messages when copying
 
 ## Requirements
@@ -74,7 +75,8 @@ Example:
     "end_date": "",
     "resume_from_last": true,
     "highlight_keywords": true,
-    "append_timestamp_footer": false
+    "append_timestamp_footer": false,
+    "append_source_name": false
 }
 ```
 
@@ -100,6 +102,7 @@ Example:
 - `resume_from_last`: Continues old scanning after the last processed message ID.
 - `highlight_keywords`: Highlights matched keywords in copied text messages.
 - `append_timestamp_footer`: Appends the original message date and time to copied messages.
+- `append_source_name`: Appends the source channel title (or username when no title exists) to copied messages. Defaults to `false`; native forward mode is unchanged.
 - `id_min`: First message ID for `id_range` mode.
 - `id_max`: Last message ID for `id_range` mode.
 
