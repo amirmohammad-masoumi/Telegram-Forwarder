@@ -59,6 +59,7 @@ def request_config():
     resume_from_last = input("Resume from last forwarded message? (y/n): ").lower() == "y"
     highlight_keywords = input("Highlight keywords in message? (y/n): ").lower() == "y"
     append_timestamp_footer = input("Append original date/time footer? (y/n): ").lower() == "y"
+    append_source_name = input("Append source channel name footer in copy mode? (y/n): ").lower() == "y"
 
     scan_old = input("Scan old messages? (y/n): ").lower() == "y"
     raw_limit = input("Old scan limit (leave empty for ALL): ").strip()
@@ -127,7 +128,8 @@ def request_config():
         "end_date": end_date,
         "resume_from_last": resume_from_last,
         "highlight_keywords": highlight_keywords,
-        "append_timestamp_footer": append_timestamp_footer
+        "append_timestamp_footer": append_timestamp_footer,
+        "append_source_name": append_source_name
     }
     if mode == "id_range":
         cfg["id_min"] = id_min
