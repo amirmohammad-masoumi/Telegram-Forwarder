@@ -25,4 +25,4 @@ async def get_source_channel_footer(message):
     if not name:
         return ""
 
-    return f"<b>{html.escape(str(name))}</b>"
+    return f"\n\n<b>{html.escape(str(name))}</b>"
